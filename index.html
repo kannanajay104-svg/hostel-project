@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Complaint Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Welcome Page -->
+    <div id="welcomePage" class="page active">
+        <div class="container">
+            <div class="welcome-header">
+                <div class="logo">
+                    <i class="fas fa-hotel"></i>
+                    <h1>Hostel<span>Complaint</span></h1>
+                </div>
+                <p class="subtitle">விரைவான புகார் மேலாண்மை</p>
+                <p class="tagline">Fast Complaint Management System</p>
+            </div>
+
+            <div class="welcome-content">
+                <div class="welcome-card">
+                    <i class="fas fa-comments"></i>
+                    <h2>Submit Complaints Easily</h2>
+                    <p>Report issues with photo evidence and track resolution progress</p>
+                </div>
+
+                <div class="welcome-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h2>Auto Escalation System</h2>
+                    <p>Complaints automatically escalate to higher authorities if not resolved</p>
+                </div>
+
+                <div class="welcome-card">
+                    <i class="fas fa-bell"></i>
+                    <h2>Real-time Updates</h2>
+                    <p>Get instant notifications about your complaint status</p>
+                </div>
+            </div>
+
+            <div class="welcome-buttons">
+                <button class="btn-primary" id="showSignupBtn">
+                    <i class="fas fa-user-plus"></i> Create New Account
+                </button>
+                <button class="btn-secondary" id="showLoginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Login to Account
+                </button>
+            </div>
+
+            <div class="demo-login">
+                <p><strong>Demo Accounts (for testing):</strong></p>
+                <div class="demo-buttons">
+                    <button class="demo-btn" data-user="student" data-pass="student123">
+                        <i class="fas fa-user-graduate"></i> Student Demo
+                    </button>
+                    <button class="demo-btn" data-user="warden" data-pass="warden123">
+                        <i class="fas fa-user-shield"></i> Warden Demo
+                    </button>
+                    <button class="demo-btn" data-user="admin" data-pass="admin123">
+                        <i class="fas fa-user-cog"></i> Admin Demo
+                    </button>
+                </div>
+            </div>
+
+            <div class="contact-info">
+                <p><i class="fas fa-phone"></i> Emergency: 044-1234 5678</p>
+                <p><i class="fas fa-envelope"></i> support@hostelcomplaint.edu</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Up Page -->
+    <div id="signupPage" class="page">
+        <div class="container">
+            <div class="auth-header">
+                <button class="back-btn" id="backFromSignup">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <h2><i class="fas fa-user-plus"></i> Create Student Account</h2>
+                <p>Register to submit and track complaints</p>
+            </div>
+
+            <form id="signupForm" class="auth-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">
+                            <i class="fas fa-user"></i> Full Name *
+                        </label>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fas fa-envelope"></i> Email *
+                        </label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentId">
+                            <i class="fas fa-id-card"></i> Student ID *
+                        </label>
+                        <input type="text" id="studentId" placeholder="Enter student ID" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">
+                            <i class="fas fa-phone"></i> Phone Number *
+                        </label>
+                        <input type="tel" id="phone" placeholder="Enter phone number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username">
+                            <i class="fas fa-user-circle"></i> Username *
+                        </label>
+                        <input type="text" id="username" placeholder="Choose a username" required>
+                        <div class="input-hint">4-20 characters, letters and numbers only</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-lock"></i> Password *
+                        </label>
+                        <div class="password-wrapper">
+                            <input type="password" id="password" placeholder="Create password" required>
+                            <button type="button" class="toggle-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="input-hint">Minimum 6 characters</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">
+                            <i class="fas fa-lock"></i> Confirm Password *
+                        </label>
+                        <div class="password-wrapper">
+                            <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+                            <button type="button" class="toggle-password">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hostelBlock">
+                            <i class="fas fa-building"></i> Hostel Block *
+                        </label>
+                        <select id="hostelBlock" required>
+                            <option value="">Select Block</option>
+                            <option value="A">Block A</option>
+                            <option value="B">Block B</option>
+                            <option value="C">Block C</option>
+                            <option value="D">Block D</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="roomNumber">
+                            <i class="fas fa-door-closed"></i> Room Number *
+                        </label>
+                        <input type="text" id="roomNumber" placeholder="e.g., 101, A-12" required>
+                    </div>
+                </div>
+
+                <div class="form-checkbox">
+                    <input type="checkbox" id="agreeTerms" required>
+                    <label for="agreeTerms">
+                        I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" id="goToLoginFromSignup">Login here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="page">
+        <div class="container">
+            <div class="auth-header">
+                <button class="back-btn" id="backFromLogin">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <h2><i class="fas fa-sign-in-alt"></i> Login to Your Account</h2>
+                <p>Access your dashboard to manage complaints</p>
+            </div>
+
+            <div class="login-tabs">
+                <button class="tab-btn active" data-role="student">
+                    <i class="fas fa-user-graduate"></i> Student
+                </button>
+                <button class="tab-btn" data-role="warden">
+                    <i class="fas fa-user-shield"></i> Warden
+                </button>
+                <button class="tab-btn" data-role="admin">
+                    <i class="fas fa-user-cog"></i> Admin
+                </button>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginUsername">
+                        <i class="fas fa-user"></i> Username *
+                    </label>
+                    <input type="text" id="loginUsername" placeholder="Enter your username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">
+                        <i class="fas fa-lock"></i> Password *
+                    </label>
+                    <div class="password-wrapper">
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                        <button type="button" class="toggle-password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Student Specific Fields -->
+                <div id="studentLoginFields">
+                    <div class="form-group">
+                        <label for="loginHostel">
+                            <i class="fas fa-building"></i> Hostel Block
+                        </label>
+                        <select id="loginHostel">
+                            <option value="">Select Block (Optional)</option>
+                            <option value="A">Block A</option>
+                            <option value="B">Block B</option>
+                            <option value="C">Block C</option>
+                            <option value="D">Block D</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-link">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="#" id="goToSignupFromLogin">Sign up here</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboardPage" class="page">
+        <!-- Navigation -->
+        <nav class="dashboard-nav">
+            <div class="nav-container">
+                <div class="nav-left">
+                    <div class="logo">
+                        <i class="fas fa-hotel"></i>
+                        <h1>Hostel<span>Complaint</span></h1>
+                    </div>
+                    
+                    <div class="nav-menu">
+                        <a href="#" class="nav-link active" data-page="home">
+                            <i class="fas fa-home"></i> Dashboard
+                        </a>
+                        <a href="#" class="nav-link" data-page="submit">
+                            <i class="fas fa-plus-circle"></i> New Complaint
+                        </a>
+                        <a href="#" class="nav-link" data-page="complaints">
+                            <i class="fas fa-list"></i> My Complaints
+                        </a>
+                        <a href="#" class="nav-link" data-page="track">
+                            <i class="fas fa-search"></i> Track
+                        </a>
+                        <a href="#" class="nav-link" data-page="profile">
+                            <i class="fas fa-user"></i> Profile
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="nav-right">
+                    <div class="user-info">
+                        <div class="user-avatar" id="userAvatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-details">
+                            <span class="user-name" id="userName">User</span>
+                            <span class="user-role" id="userRole">Student</span>
+                        </div>
+                    </div>
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Home/Dashboard -->
+            <div id="homeContent" class="page-content active">
+                <div class="content-header">
+                    <h2>Welcome, <span id="welcomeName">User</span>!</h2>
+                    <p id="userDetails">Manage your hostel complaints efficiently</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon total">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalComplaints">0</h3>
+                            <p>Total Complaints</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon pending">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="pendingComplaints">0</h3>
+                            <p>Pending</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon progress">
+                            <i class="fas fa-spinner"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="progressComplaints">0</h3>
+                            <p>In Progress</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon resolved">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="resolvedComplaints">0</h3>
+                            <p>Resolved</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                    <div class="actions-grid">
+                        <button class="action-btn" data-page="submit">
+                            <i class="fas fa-plus"></i> Submit Complaint
+                        </button>
+                        <button class="action-btn" data-page="track">
+                            <i class="fas fa-search"></i> Track Status
+                        </button>
+                        <button class="action-btn" data-page="complaints">
+                            <i class="fas fa-history"></i> View History
+                        </button>
+                        <button class="action-btn" id="escalateAllBtn">
+                            <i class="fas fa-level-up-alt"></i> Escalate All
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Complaints -->
+                <div class="recent-complaints">
+                    <div class="section-header">
+                        <h3><i class="fas fa-history"></i> Recent Complaints</h3>
+                        <button class="view-all" data-page="complaints">View All</button>
+                    </div>
+                    <div class="complaints-list" id="recentComplaintsList">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Complaint -->
+            <div id="submitContent" class="page-content">
+                <div class="content-header">
+                    <h2><i class="fas fa-plus-circle"></i> Submit New Complaint</h2>
+                    <p>Report any issue with your hostel facilities</p>
+                </div>
+
+                <form id="complaintForm" class="complaint-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="complaintTitle">
+                                <i class="fas fa-heading"></i> Complaint Title *
+                            </label>
+                            <input type="text" id="complaintTitle" placeholder="e.g., Leaking Tap in Bathroom" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="complaintType">
+                                <i class="fas fa-tag"></i> Complaint Type *
+                            </label>
+                            <select id="complaintType" required>
+                                <option value="">Select Type</option>
+                                <option value="maintenance">Maintenance</option>
+                                <option value="cleaning">Cleaning</option>
+                                <option value="electricity">Electricity</option>
+                                <option value="plumbing">Plumbing</option>
+                                <option value="furniture">Furniture</option>
+                                <option value="wifi">WiFi/Internet</option>
+                                <option value="noise">Noise</option>
+                                <option value="security">Security</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="complaintDescription">
+                            <i class="fas fa-align-left"></i> Description *
+                        </label>
+                        <textarea id="complaintDescription" rows="4" placeholder="Describe your complaint in detail..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-camera"></i> Upload Photos (Optional, Max 3)
+                        </label>
+                        <div class="upload-area" id="uploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Drag & drop or click to upload photos</p>
+                            <input type="file" id="photoInput" accept="image/*" multiple>
+                        </div>
+                        <div class="image-preview" id="imagePreview"></div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-paper-plane"></i> Submit Complaint
+                        </button>
+                        <button type="reset" class="btn-cancel">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- My Complaints -->
+            <div id="complaintsContent" class="page-content">
+                <div class="content-header">
+                    <h2><i class="fas fa-list"></i> My Complaints</h2>
+                    <div class="header-actions">
+                        <button class="btn-primary" data-page="submit">
+                            <i class="fas fa-plus"></i> New Complaint
+                        </button>
+                        <select class="filter-select" id="statusFilter">
+                            <option value="all">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="resolved">Resolved</option>
+                            <option value="escalated">Escalated</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="complaints-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Type</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Escalation</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="complaintsTableBody">
+                            <!-- Will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Track Complaint -->
+            <div id="trackContent" class="page-content">
+                <div class="content-header">
+                    <h2><i class="fas fa-search"></i> Track Complaint Status</h2>
+                    <p>Search for any complaint by ID or title</p>
+                </div>
+
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Enter Complaint ID or Title">
+                        <button class="btn-search" id="searchBtn">Search</button>
+                    </div>
+                </div>
+
+                <div class="track-results" id="trackResults">
+                    <div class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <h3>Search for a Complaint</h3>
+                        <p>Enter a complaint ID or title to track its status</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div id="profileContent" class="page-content">
+                <div class="content-header">
+                    <h2><i class="fas fa-user"></i> My Profile</h2>
+                </div>
+
+                <div class="profile-container">
+                    <div class="profile-card">
+                        <div class="profile-header">
+                            <div class="profile-avatar" id="profileAvatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="profile-info">
+                                <h3 id="profileName">Loading...</h3>
+                                <p id="profileRole">Student</p>
+                                <p id="profileHostel">Room: --, Block: --</p>
+                            </div>
+                        </div>
+
+                        <div class="profile-details">
+                            <div class="detail-item">
+                                <i class="fas fa-id-card"></i>
+                                <div>
+                                    <label>Student ID</label>
+                                    <p id="profileStudentId">--</p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <label>Email</label>
+                                    <p id="profileEmail">--</p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <label>Phone</label>
+                                    <p id="profilePhone">--</p>
+                                </div>
+                            </div>
+                            
+                            <div class="detail-item">
+                                <i class="fas fa-building"></i>
+                                <div>
+                                    <label>Hostel Details</label>
+                                    <p id="profileHostelDetails">Room: --, Block: --</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="profile-actions">
+                            <button class="btn-secondary" id="editProfileBtn">
+                                <i class="fas fa-edit"></i> Edit Profile
+                            </button>
+                            <button class="btn-secondary" id="changePasswordBtn">
+                                <i class="fas fa-key"></i> Change Password
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="profile-stats">
+                        <h3><i class="fas fa-chart-bar"></i> Complaint Statistics</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-value" id="profileTotal">0</div>
+                                <div class="stat-label">Total Complaints</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="profilePending">0</div>
+                                <div class="stat-label">Pending</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="profileResolved">0</div>
+                                <div class="stat-label">Resolved</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value" id="profileEscalated">0</div>
+                                <div class="stat-label">Escalated</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <div class="footer-content">
+                <p>© 2024 Hostel Complaint Management System</p>
+                <p><i class="fas fa-phone"></i> Support: 044-1234 5678 | <i class="fas fa-envelope"></i> support@hostelcomplaint.edu</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Complaint Details Modal -->
+    <div class="modal-overlay" id="complaintModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Complaint Details</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
